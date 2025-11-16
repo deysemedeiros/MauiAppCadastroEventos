@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:MauiAppCadastroEventos.ViewModels"
+    x:Class="MauiAppCadastroEventos.MainPage"
+    Title="Cadastro de Eventos">
+
+    <ContentPage.BindingContext>
+        <viewmodels:EventViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="Nome do evento" FontAttributes="Bold" />
+            <Entry Placeholder="Digite o nome" Text="{Binding Name}" />
+
+            <Label Text="Data de início" FontAttributes="Bold" />
+            <DatePicker Date="{Binding StartDate}" />
+
+            <Label Text="Data de término" FontAttributes="Bold" />
+            <DatePicker Date="{Binding EndDate}" />
+
+            <Label Text="Número de participantes" FontAttributes="Bold" />
+            <Entry Keyboard="Numeric" Text="{Binding Participants}" />
+
+            <Label Text="Local do evento" FontAttributes="Bold" />
+            <Entry Placeholder="Digite o local" Text="{Binding Location}" />
+
+            <Label Text="Custo por participante" FontAttributes="Bold" />
+            <Entry Keyboard="Numeric" Text="{Binding CostPerParticipant}" />
+
+            <Button 
+                Text="Salvar Evento" 
+                Command="{Binding SaveCommand}" 
+                BackgroundColor="#007ACC"
+                TextColor="White"
+                CornerRadius="8" />
+
+            <BoxView HeightRequest="2" BackgroundColor="LightGray" />
+
+            <Label 
+                Text="Eventos cadastrados" 
+                FontAttributes="Bold" 
+                FontSize="Medium" />
+
+            <CollectionView ItemsSource="{Binding Events}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="Gray" CornerRadius="8" Padding="10" Margin="5">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                <Label Text="{Binding Location}" />
+                                <Label Text="{Binding StartDate, StringFormat='Início: {0:dd/MM/yyyy}'}" />
+                                <Label Text="{Binding EndDate, StringFormat='Término: {0:dd/MM/yyyy}'}" />
+                                <Label Text="{Binding Participants, StringFormat='Participantes: {0}'}" />
+                                <Label Text="{Binding TotalCost, StringFormat='Custo Total: R$ {0:N2}'}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
